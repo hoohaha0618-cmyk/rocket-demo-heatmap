@@ -37,7 +37,7 @@
 - 캔버스는 720 CSS px × `scale 2` = **1440px 폭 2× HiDPI** PNG. 라이트/다크 현재 테마의 색을 그대로 사용합니다.
 - 구성: 상단 eyebrow(`로켓 오피스 · 지역 히트맵 스튜디오`) · 제목 · 부제 · 지표 필 → 타일 그리드(같은 색·숫자·증감, 선택 타일 링) → 선택 시 상세 스트립(3개 지표 + 인사이트) → 5단계 범례 · 3줄 요약 → 출처 문구(`※ 체험 데모용 가상 샘플 데이터 …`) + 우하단 **`Made by 로켓 오피스`** 궤도 마크 워터마크.
 - 파일명: `rocket-office-heatmap-{seoul|franchise|custom}-{foot|growth|rent|sales|mom|eff|value|delta}.png`.
-- 예: 서울 25구 유동인구 지수 = `1440×1932`, 선택 타일 포함 시 `1440×2136`, 다크 + 선택 = `1440×2132` (선택 시 상세 스트립 높이만큼 증가).
+- 예: 서울 25구 유동인구 지수 = `1440×1836`, 선택 타일 포함 시 `1440×2032`, 전국 17개 권역 = `1440×2026`, 내 CSV(9개 지점) = `1440×1500` (선택 시 상세 스트립 높이만큼 196px 증가).
 
 ## 디자인 방향
 
@@ -55,7 +55,9 @@
 | `preview-desktop.jpg` | 데스크톱 대표 화면 1440×900 (로컬 보관) |
 | `preview-mobile.jpg` | 모바일 780×1688 (390×844 @2x, 로컬 보관) |
 | `preview-png-export.png` | `고화질 이미지 저장 (PNG)` 실제 결과물 (로컬 보관) |
-| `kmong/` | 크몽·숨고 등록용 이미지 세트 (`cover-4x3.jpg`, `detail-01`~`detail-08`, `soomgo/` 복사본, `manifest.json`) |
+| `kmong/` | 크몽 등록용 이미지 세트 — `cover-4x3.jpg`(1600×1200) · `detail-01`~`detail-08` · `manifest.json` |
+| `kmong/soomgo/` | 숨고 업로드 순서 복사본 `soomgo-00-cover.jpg`~`soomgo-08-process.jpg` + `README.md` |
+| `kmong-src/` | 등록 이미지 합성 HTML (`cover.html`·`detail-05-export.html`·`detail-07-mobile.html`·`detail-08-process.html`) |
 | `listing-copy.md` | 크몽 8호 등록 문구 초안 (제목·패키지·상세·FAQ) + 숨고 포트폴리오 본문 |
 | `src/` | 빌드 소스 (`data.js`·`style.css`·`app.js`·`index.tpl.html`·`build.py`) 및 `verify.py`·`preview.py`·`kmong_build.py` |
 | `src-shots/` | 검증·캡처 원본 (로컬 보관) |
@@ -63,7 +65,7 @@
 ## 검증
 
 - `python3 src/verify.py file` → **63 passed, 0 failed** (로컬 `file://`)
-- `python3 src/verify.py live` → 라이브 URL 동일 검사 + HTTP 200 / MD5 일치
+- `python3 src/verify.py live` → **67 passed, 0 failed** (라이브 URL + HTTP 200 / MD5 일치: `index.html`·Pretendard WOFF2·마크 PNG)
 - 검사 항목: 콘솔 에러 0 · 실패 요청 0 · Pretendard 600/700/800 `loaded` · 3개 프리셋 타일 수(25/17/12) · 지표 모드 전환 · 타일 클릭 상세 · `Esc` 닫기 · CSV/TSV 실시간 변환(4개·무증감·빈 상태·잘못된 줄·예시 2) · PNG 내보내기(파일명·1440px 폭·선택/다크 시 높이 증가·fontOk) · 모바일 390×844 가로 넘침 0 · 개인정보/금지어/외부 URL 0.
 
 ## 여는 방법
